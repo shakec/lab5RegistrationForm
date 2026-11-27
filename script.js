@@ -1,0 +1,1 @@
+// see lesson6 editor lines 44–47 {Apply the saved theme on page load}
