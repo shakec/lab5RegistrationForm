@@ -13,13 +13,53 @@ const passwordError = document.getElementById('passwordError')
 const confirmPasswordError = document.getElementById('confirmPasswordError')
 
 // Input Field Validation
-// username & email
-// password confirmation
-// const message = 'The passwords do not match' // maybe will need
-// if (password === confirmPassword) {
-//     inputElement.setCustomValidation(message)
-//     return
-// }
+
+///////// username & email real-time input validation /////
+
+// username
+function checkUsername () {
+    username.setCustomValidity('')
+    
+    if (username.validity.valueMissing) {
+        username.setCustomValidity('username is required.')
+    } else if (username.validity.tooShort) {
+        username.setCustomValidity(
+            `username must be at least ${username.minLength} characters.`
+        )
+    } else if (username.validity.tooLong) {
+        username.setCustomValidity(
+            `username must be under ${username.maxLength} characters.`
+        )
+    }
+        
+    username.checkValidity()
+    usernameError.textContent = username.validationMessage
+    return username.validity.valid
+}
+
+username.addEventListener('input', checkUsername)
+
+// email
+function checkEmail () {
+    email.setCustomValidity('')
+    
+    if (email.validity.valueMissing) {
+        email.setCustomValidity('email is required.')
+    } else if (email.validity.typeMismatch) {
+        email.setCustomValidity(
+            `not a valid email.`
+        )
+    }
+        
+    email.checkValidity()
+    emailError.textContent = email.validationMessage
+    return email.validity.valid
+}
+
+email.addEventListener('input', checkEmail)
+
+
+//////// password /////////////
 
 // password event listener
 function checkPassword () {
