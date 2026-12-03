@@ -2,6 +2,7 @@
 
 // Variable Creation
 // need to grab every input field
+const form = document.getElementById('registrationForm')
 const username = document.getElementById('username')
 const email = document.getElementById('email')
 const password = document.getElementById('password')
@@ -11,6 +12,15 @@ const usernameError = document.getElementById('usernameError')
 const emailError = document.getElementById('emailError')
 const passwordError = document.getElementById('passwordError')
 const confirmPasswordError = document.getElementById('confirmPasswordError')
+
+// Local Storage
+// on page lodd, try to populate the field
+window.addEventListener('DOMContentLoaded', () => {
+    const savedUsername = localStorage.getItem('username')
+    if (savedUsername) {
+        username.value = savedUsername
+    }
+})
 
 // Input Field Validation
 
@@ -108,3 +118,31 @@ password.addEventListener('input', () => {
 })
 
 confirmPassword.addEventListener('input', checkConfirmPassword)
+
+// Final Validation and Submission Handling
+form.addEventListener('submit', (event) => {
+    event.preventDefault()
+
+    const isUsernameValid = validateUsername()
+    const isEmailValid = validateEmail()
+    const isPasswordValid = validatePassword()
+    const isConfirmPasswordValid = validateConfirmPassword()
+    
+    const allValid = 
+        isUsernameValid &&
+        isEmailValid &&
+        isPasswordValid &&
+        isConfirmPasswordValid &&
+
+    if (!allValid) {
+        const firstInvalid = form.querySelector(':invalid')
+        if (firstInvalid) {
+            firstInvalid.focus()
+        }
+        return
+    }
+
+    localStorage.setItem('username', username.value.trim())
+    alert('Registration successful!')
+    form.reset()
+})
