@@ -3,12 +3,13 @@
 // Variable Creation
 // need to grab every input field
 const username = document.getElementById('username')
-const usernameError = document.getElementById('usernameError')
 const email = document.getElementById('email')
-const emailError = document.getElementById('emailError')
 const password = document.getElementById('password')
-const passwordError = document.getElementById('passwordError')
 const confirmPassword = document.getElementById('confirmPassword')
+
+const usernameError = document.getElementById('usernameError')
+const emailError = document.getElementById('emailError')
+const passwordError = document.getElementById('passwordError')
 const confirmPasswordError = document.getElementById('confirmPasswordError')
 
 // Input Field Validation
@@ -21,19 +22,49 @@ const confirmPasswordError = document.getElementById('confirmPasswordError')
 // }
 
 // password event listener
-password.addEventListener('input', function(event) {
-    if (!password.validity.valid) {
-        passwordError.textContent = password.setCustomValidation(message)
-    } else {
-        passwordError.textContent = ''
+function checkPassword () {
+    password.setCustomValidity('')
+    
+    if (password.validity.valueMissing) {
+        password.setCustomValidity('Password is required.')
+    } else if (password.validity.tooShort) {
+        password.setCustomValidity(
+            `Password must be at least ${password.minLength} characters.`
+        )
+    } else if (password.validity.patternMismatch) {
+        password.setCustomValidity(
+            'Password must include an uppercase letter, a lowercase letter, and a number.'
+        )
+    }
+        
+    password.checkValidity()
+    passwordError.textContent = password.validationMessage
+    return password.validity.valid
+}
+
+// confirmPassword event listener
+function checkConfirmPassword () {
+    confirmPassword.setCustomValidity('')
+    
+    if (confirmPassword.validity.valueMissing) {
+        confirmPassword.setCustomValidity('Password confirm your password.')
+    } else if (confirmPassword.value !== password.value) {
+        confirmPassword.setCustomValidity(
+            'Your passwords do not match.'
+        )
+    } 
+       
+    confirmPassword.checkValidity()
+    confirmPasswordError.textContent = confirmPassword.validationMessage
+    return confirmPassword.validity.valid
+
+}
+
+password.addEventListener('input', () => {
+    checkPassword()
+    if (confirmPassword.value !== '' || confirmPassword.validationMessage !== '') {
+        checkConfirmPassword()
     }
 })
 
-// confirmPassword event listener
-confirmPassword.addEventListener('input', function(event) {
-    if (confirmPassword.value === "" confirmPassword.validity.valueMissing || confirmPassword.value != password.value) {
-        confirmPasswordError.textContent = confirmPassword.setCustomValidity("Your passwords do not match!")
-    } else {
-        confirmPasswordError.textContent = ''
-    }
-})
+confirmPassword.addEventListener('input', checkConfirmPassword)
